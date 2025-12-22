@@ -1,0 +1,56 @@
+Screen Catalog for QuizMaster Pro App:
+
+1. about_us_screen.dart
+2. all_games_screen.dart
+3. choose_players_screen.dart
+4. comprehensive_quiz_results_screen.dart
+5. custom_quiz_builder_screen.dart
+6. custom_quiz_manager_screen.dart
+7. enhanced_quiz_screen.dart
+8. feedback_screen.dart
+9. game_summary_screen.dart
+10. game_types_screen.dart
+11. get_to_know_game_screen.dart
+12. get_to_know_setup_screen.dart
+13. help_center_screen.dart
+14. home_screen.dart
+15. information_screen.dart
+16. invitation_screen.dart
+17. invite_players_screen.dart
+18. language_selection_screen.dart
+19. leaderboard_screen.dart
+20. localization_demo_screen.dart
+21. main_menu_screen.dart
+22. modern_profile_screen.dart
+23. multi_player_answer_review_screen.dart
+24. multi_player_quiz_results_screen.dart
+25. new_game_screen.dart
+26. notifications_screen.dart
+27. offline_quiz_game_screen.dart
+28. offline_quiz_results_screen.dart
+29. offline_quiz_screen.dart
+30. offline_quiz_setup_screen.dart
+31. online_quiz_setup_screen.dart
+32. options_screen.dart
+33. personalization_screen.dart
+34. platform_test_screen.dart
+35. quiz_answer_screen.dart
+36. quiz_leaderboard_screen.dart
+37. quiz_results_screen.dart
+38. quiz_screen.dart
+39. ranking_screen.dart
+40. result_history_screen.dart
+41. skills_screen.dart
+42. statistics_screen.dart
+43. story_leader_instruction_screen.dart
+44. story_players_ready_screen.dart
+45. story_selection_screen.dart
+46. story_start_screen.dart
+47. terms_conditions_screen.dart
+48. test_screen.dart
+49. user_profile_screen.dart
+50. users_screen.dart
+51. verification_screen.dart
+52. welcome_back_screen.dart
+
+Total: 52 screens

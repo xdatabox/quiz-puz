@@ -1,0 +1,331 @@
+{
+  "@@locale": "en",
+  "appTitle": "QuizMaster Pro",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "welcome": "Welcome",
+  "@welcome": {
+    "description": "Welcome message"
+  },
+  "welcomeBack": "Welcome Back!",
+  "@welcomeBack": {
+    "description": "Welcome back message"
+  },
+  "getStarted": "Get Started",
+  "@getStarted": {
+    "description": "Get started button text"
+  },
+  "continueText": "Continue",
+  "@continueText": {
+    "description": "Continue button text"
+  },
+  "skip": "Skip",
+  "@skip": {
+    "description": "Skip button text"
+  },
+  "next": "Next",
+  "@next": {
+    "description": "Next button text"
+  },
+  "back": "Back",
+  "@back": {
+    "description": "Back button text"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Done button text"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button text"
+  },
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Confirm button text"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Save button text"
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Delete button text"
+  },
+  "edit": "Edit",
+  "@edit": {
+    "description": "Edit button text"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Search placeholder text"
+  },
+  "loading": "Loading...",
+  "@loading": {
+    "description": "Loading message"
+  },
+  "error": "Error",
+  "@error": {
+    "description": "Error message"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Retry button text"
+  },
+  "home": "Home",
+  "@home": {
+    "description": "Home tab/screen title"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Profile tab/screen title"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Settings tab/screen title"
+  },
+  "quiz": "Quiz",
+  "@quiz": {
+    "description": "Quiz screen title"
+  },
+  "leaderboard": "Leaderboard",
+  "@leaderboard": {
+    "description": "Leaderboard screen title"
+  },
+  "statistics": "Statistics",
+  "@statistics": {
+    "description": "Statistics screen title"
+  },
+  "skills": "Skills",
+  "@skills": {
+    "description": "Skills screen title"
+  },
+  "gameTypes": "Game Types",
+  "@gameTypes": {
+    "description": "Game types screen title"
+  },
+  "newGame": "New Game",
+  "@newGame": {
+    "description": "New game screen title"
+  },
+  "resultHistory": "Result History",
+  "@resultHistory": {
+    "description": "Result history screen title"
+  },
+  "notifications": "Notifications",
+  "@notifications": {
+    "description": "Notifications screen title"
+  },
+  "helpCenter": "Help Center",
+  "@helpCenter": {
+    "description": "Help center screen title"
+  },
+  "aboutUs": "About Us",
+  "@aboutUs": {
+    "description": "About us screen title"
+  },
+  "feedback": "Feedback",
+  "@feedback": {
+    "description": "Feedback screen title"
+  },
+  "information": "Information",
+  "@information": {
+    "description": "Information screen title"
+  },
+  "options": "Options",
+  "@options": {
+    "description": "Options screen title"
+  },
+  "personalization": "Personalization",
+  "@personalization": {
+    "description": "Personalization screen title"
+  },
+  "ranking": "Ranking",
+  "@ranking": {
+    "description": "Ranking screen title"
+  },
+  "termsConditions": "Terms & Conditions",
+  "@termsConditions": {
+    "description": "Terms and conditions screen title"
+  },
+  "users": "Users",
+  "@users": {
+    "description": "Users screen title"
+  },
+  "verification": "Verification",
+  "@verification": {
+    "description": "Verification screen title"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Language setting label"
+  },
+  "selectLanguage": "Select Language",
+  "@selectLanguage": {
+    "description": "Language selection title"
+  },
+  "english": "English",
+  "@english": {
+    "description": "English language option"
+  },
+  "spanish": "Spanish",
+  "@spanish": {
+    "description": "Spanish language option"
+  },
+  "french": "French",
+  "@french": {
+    "description": "French language option"
+  },
+  "german": "German",
+  "@german": {
+    "description": "German language option"
+  },
+  "phoneNumber": "Phone Number",
+  "@phoneNumber": {
+    "description": "Phone number field label"
+  },
+  "enterPhoneNumber": "Enter your phone number",
+  "@enterPhoneNumber": {
+    "description": "Phone number field placeholder"
+  },
+  "verificationCode": "Verification Code",
+  "@verificationCode": {
+    "description": "Verification code field label"
+  },
+  "enterVerificationCode": "Enter verification code",
+  "@enterVerificationCode": {
+    "description": "Verification code field placeholder"
+  },
+  "score": "Score",
+  "@score": {
+    "description": "Score label"
+  },
+  "points": "Points",
+  "@points": {
+    "description": "Points label"
+  },
+  "level": "Level",
+  "@level": {
+    "description": "Level label"
+  },
+  "rank": "Rank",
+  "@rank": {
+    "description": "Rank label"
+  },
+  "accuracy": "Accuracy",
+  "@accuracy": {
+    "description": "Accuracy label"
+  },
+  "totalQuestions": "Total Questions",
+  "@totalQuestions": {
+    "description": "Total questions label"
+  },
+  "correctAnswers": "Correct Answers",
+  "@correctAnswers": {
+    "description": "Correct answers label"
+  },
+  "wrongAnswers": "Wrong Answers",
+  "@wrongAnswers": {
+    "description": "Wrong answers label"
+  },
+  "timeSpent": "Time Spent",
+  "@timeSpent": {
+    "description": "Time spent label"
+  },
+  "bestScore": "Best Score",
+  "@bestScore": {
+    "description": "Best score label"
+  },
+  "averageScore": "Average Score",
+  "@averageScore": {
+    "description": "Average score label"
+  },
+  "gamesPlayed": "Games Played",
+  "@gamesPlayed": {
+    "description": "Games played label"
+  },
+  "noDataAvailable": "No data available",
+  "@noDataAvailable": {
+    "description": "No data available message"
+  },
+  "noNotifications": "No notifications",
+  "@noNotifications": {
+    "description": "No notifications message"
+  },
+  "invalidPhoneNumber": "Invalid phone number",
+  "@invalidPhoneNumber": {
+    "description": "Invalid phone number error message"
+  },
+  "invalidVerificationCode": "Invalid verification code",
+  "@invalidVerificationCode": {
+    "description": "Invalid verification code error message"
+  },
+  "networkError": "Network error. Please check your connection.",
+  "@networkError": {
+    "description": "Network error message"
+  },
+  "somethingWentWrong": "Something went wrong. Please try again.",
+  "@somethingWentWrong": {
+    "description": "Generic error message"
+  },
+  "playersReady": "Players Ready",
+  "@playersReady": {
+    "description": "Players ready screen title"
+  },
+  "storyGameSetup": "Story Game Setup",
+  "@storyGameSetup": {
+    "description": "Story game setup section title"
+  },
+  "storySolution": "Story Solution",
+  "@storySolution": {
+    "description": "Story solution label"
+  },
+  "storySolutionLeaderOnly": "Story Solution (Leader Only)",
+  "@storySolutionLeaderOnly": {
+    "description": "Story solution section title for leader"
+  },
+  "playerOrder": "Player Order",
+  "@playerOrder": {
+    "description": "Player order section title"
+  },
+  "dragToReorder": "Drag to Reorder",
+  "@dragToReorder": {
+    "description": "Drag to reorder instruction"
+  },
+  "storyLeader": "Story Leader",
+  "@storyLeader": {
+    "description": "Story leader role label"
+  },
+  "player": "Player",
+  "@player": {
+    "description": "Player role label"
+  },
+  "instructions": "Instructions",
+  "@instructions": {
+    "description": "Instructions section title"
+  },
+  "storyInstructions": "• The first player is the Story Leader who knows the solution\n• Tap and drag any player card or the ⋮⋮ handle to reorder\n• Leader will guide the story and control yes/no responses\n• Other players will ask questions to discover the solution",
+  "@storyInstructions": {
+    "description": "Story game instructions text"
+  },
+  "startGame": "Start Game",
+  "@startGame": {
+    "description": "Start game button text"
+  },
+  "hide": "Hide",
+  "@hide": {
+    "description": "Hide button text"
+  },
+  "show": "Show",
+  "@show": {
+    "description": "Show button text"
+  },
+  "choosePlayers": "Choose Players",
+  "@choosePlayers": {
+    "description": "Choose players screen title"
+  },
+  "addPlayers": "Add Players",
+  "@addPlayers": {
+    "description": "Add players section title"
+  }
+}

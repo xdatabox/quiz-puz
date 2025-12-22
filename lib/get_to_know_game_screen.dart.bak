@@ -1,0 +1,753 @@
+import 'package:flutter/material.dart';
+import 'design_system.dart';
+
+enum GameMode { besideMe, invite }
+enum QuestionType { compatibility, getToKnow, discussion }
+
+class GetToKnowGameScreen extends StatefulWidget {
+  final String otherPlayerName;
+  final GameMode gameMode;
+  final Set<QuestionType> selectedQuestionTypes;
+
+  const GetToKnowGameScreen({
+    super.key,
+    required this.otherPlayerName,
+    required this.gameMode,
+    this.selectedQuestionTypes = const {QuestionType.compatibility, QuestionType.getToKnow, QuestionType.discussion},
+  });
+
+  @override
+  State<GetToKnowGameScreen> createState() => _GetToKnowGameScreenState();
+}
+
+class _GetToKnowGameScreenState extends State<GetToKnowGameScreen> with TickerProviderStateMixin {
+  late AnimationController _animationController;
+  late Animation<double> _fadeAnimation;
+  
+  int currentQuestionIndex = 0;
+  List<Map<String, dynamic>> questions = [];
+  Map<int, String> myAnswers = {};
+  Map<int, String> otherAnswers = {};
+  bool gameCompleted = false;
+  double matchFactor = 0.0;
+  
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 800),
+      vsync: this,
+    );
+    
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeOut,
+    ));
+    
+    _loadQuestions();
+    _animationController.forward();
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  void _loadQuestions() {
+    questions = [
+      // Compatibility Questions
+      {
+        'type': QuestionType.compatibility,
+        'question': 'Do you prefer beach or mountains?',
+        'options': ['Beach', 'Mountains'],
+        'icon': Icons.landscape,
+      },
+      {
+        'type': QuestionType.compatibility,
+        'question': 'Are you more of a morning person or night owl?',
+        'options': ['Morning Person', 'Night Owl'],
+        'icon': Icons.schedule,
+      },
+      {
+        'type': QuestionType.compatibility,
+        'question': 'Do you prefer staying in or going out?',
+        'options': ['Staying In', 'Going Out'],
+        'icon': Icons.home,
+      },
+      
+      // Get to Know Questions
+      {
+        'type': QuestionType.getToKnow,
+        'question': 'What\'s your favorite type of music?',
+        'options': ['Pop', 'Rock', 'Jazz', 'Classical', 'Hip-Hop', 'Electronic'],
+        'icon': Icons.music_note,
+      },
+      {
+        'type': QuestionType.getToKnow,
+        'question': 'What\'s your dream vacation destination?',
+        'options': ['Tropical Island', 'European Cities', 'Mountain Adventure', 'Safari', 'Space Tourism', 'Cultural Heritage Sites'],
+        'icon': Icons.flight,
+      },
+      
+      // Discussion Questions
+      {
+        'type': QuestionType.discussion,
+        'question': 'What do you think is more important: following your passion or financial security?',
+        'options': ['Following Passion', 'Financial Security', 'Balance of Both'],
+        'icon': Icons.psychology,
+      },
+      {
+        'type': QuestionType.discussion,
+        'question': 'Do you believe technology makes us more or less connected?',
+        'options': ['More Connected', 'Less Connected', 'Depends on Usage'],
+        'icon': Icons.smartphone,
+      },
+    ];
+  }
+
+  void _submitAnswer(String answer) {
+    setState(() {
+      myAnswers[currentQuestionIndex] = answer;
+      
+      // Simulate other player's answer (in real game, this would come from network)
+      if (widget.gameMode == GameMode.besideMe) {
+        // For "Besides me" mode, simulate immediate response
+        _simulateOtherPlayerAnswer();
+      }
+    });
+    
+    _nextQuestion();
+  }
+
+  void _simulateOtherPlayerAnswer() {
+    // Simulate other player's answer for demo purposes
+    final question = questions[currentQuestionIndex];
+    final options = question['options'] as List<String>;
+    final randomAnswer = options[(currentQuestionIndex * 3) % options.length];
+    otherAnswers[currentQuestionIndex] = randomAnswer;
+  }
+
+  void _nextQuestion() {
+    if (currentQuestionIndex < questions.length - 1) {
+      setState(() {
+        currentQuestionIndex++;
+      });
+    } else {
+      _calculateResults();
+    }
+  }
+
+  void _calculateResults() {
+    int matchingAnswers = 0;
+    int totalQuestions = questions.length;
+    
+    for (int i = 0; i < totalQuestions; i++) {
+      if (myAnswers[i] == otherAnswers[i]) {
+        matchingAnswers++;
+      }
+    }
+    
+    setState(() {
+      matchFactor = (matchingAnswers / totalQuestions) * 100;
+      gameCompleted = true;
+    });
+  }
+
+  String _getSimilarityEvaluation() {
+    if (matchFactor >= 80) return 'Perfect Match! 🎯';
+    if (matchFactor >= 60) return 'Great Compatibility! 😊';
+    if (matchFactor >= 40) return 'Good Connection! 👍';
+    if (matchFactor >= 20) return 'Some Differences 🤔';
+    return 'Opposite Personalities! 🌟';
+  }
+
+  Color _getMatchColor() {
+    if (matchFactor >= 80) return const Color(0xFF10B981);
+    if (matchFactor >= 60) return const Color(0xFF059669);
+    if (matchFactor >= 40) return const Color(0xFFF59E0B);
+    if (matchFactor >= 20) return const Color(0xFFEF4444);
+    return const Color(0xFF8B5CF6);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppTheme.backgroundPrimary,
+      body: Container(
+        decoration: BoxDecoration(gradient: AppTheme.backgroundGradient),
+        child: Container(
+          decoration: BoxDecoration(gradient: AppTheme.dynamicSmokyGradient),
+          child: SafeArea(
+            child: FadeTransition(
+              opacity: _fadeAnimation,
+              child: Column(
+                children: [
+                  _buildHeader(),
+                  Expanded(
+                    child: gameCompleted 
+                      ? _buildResultsScreen()
+                      : _buildQuestionScreen(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      padding: const EdgeInsets.all(AppTheme.spaceMD),
+      child: Row(
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(AppTheme.radiusMD),
+              boxShadow: AppTheme.shadowSmall,
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppTheme.radiusMD),
+                onTap: () => Navigator.pop(context),
+                child: const Icon(
+                  Icons.arrow_back_rounded,
+                  color: AppTheme.primary,
+                  size: 24,
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Center(
+              child: Column(
+                children: [
+                  Text(
+                    'Get to know ${widget.otherPlayerName}',
+                    style: AppTheme.headlineMedium.copyWith(
+                      color: AppTheme.textPrimary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  if (!gameCompleted) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      'Question ${currentQuestionIndex + 1} of ${questions.length}',
+                      style: AppTheme.bodySmall.copyWith(
+                        color: AppTheme.textSecondary,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTheme.spaceSM,
+              vertical: AppTheme.spaceXS,
+            ),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: widget.gameMode == GameMode.besideMe
+                  ? [const Color(0xFF10B981), const Color(0xFF059669)]
+                  : [AppTheme.primary, AppTheme.primaryLight],
+              ),
+              borderRadius: BorderRadius.circular(AppTheme.radiusLG),
+              boxShadow: AppTheme.shadowMedium,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  widget.gameMode == GameMode.besideMe 
+                    ? Icons.person 
+                    : Icons.mail_outline,
+                  color: Colors.white,
+                  size: 16,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  widget.gameMode == GameMode.besideMe 
+                    ? 'Besides Me' 
+                    : 'Invite',
+                  style: AppTheme.labelMedium.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuestionScreen() {
+    if (currentQuestionIndex >= questions.length) return const SizedBox.shrink();
+    
+    final question = questions[currentQuestionIndex];
+    final questionType = question['type'] as QuestionType;
+    final options = question['options'] as List<String>;
+    
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(AppTheme.spaceMD),
+      child: Column(
+        children: [
+          // Progress Bar
+          _buildProgressBar(),
+          
+          const SizedBox(height: AppTheme.spaceLG),
+          
+          // Question Type Badge
+          _buildQuestionTypeBadge(questionType),
+          
+          const SizedBox(height: AppTheme.spaceMD),
+          
+          // Question Card
+          _buildQuestionCard(question),
+          
+          const SizedBox(height: AppTheme.spaceLG),
+          
+          // Answer Options
+          _buildAnswerOptions(options),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProgressBar() {
+    double progress = (currentQuestionIndex + 1) / questions.length;
+    
+    return Container(
+      width: double.infinity,
+      height: 8,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.3),
+        borderRadius: BorderRadius.circular(AppTheme.radiusSM),
+      ),
+      child: Stack(
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 300),
+            width: MediaQuery.of(context).size.width * progress - (AppTheme.spaceMD * 2),
+            height: 8,
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [AppTheme.primary, AppTheme.primaryLight],
+              ),
+              borderRadius: BorderRadius.circular(AppTheme.radiusSM),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuestionTypeBadge(QuestionType type) {
+    String label;
+    Color color;
+    IconData icon;
+    
+    switch (type) {
+      case QuestionType.compatibility:
+        label = 'Compatibility';
+        color = const Color(0xFFEF4444);
+        icon = Icons.favorite;
+        break;
+      case QuestionType.getToKnow:
+        label = 'Get to Know';
+        color = const Color(0xFF8B5CF6);
+        icon = Icons.person_outline;
+        break;
+      case QuestionType.discussion:
+        label = 'Discussion';
+        color = const Color(0xFF06B6D4);
+        icon = Icons.chat_bubble_outline;
+        break;
+    }
+    
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppTheme.spaceMD,
+        vertical: AppTheme.spaceXS,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(AppTheme.radiusLG),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: color, size: 16),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: AppTheme.labelMedium.copyWith(
+              color: color,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuestionCard(Map<String, dynamic> question) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppTheme.spaceLG),
+      decoration: BoxDecoration(
+        gradient: AppTheme.card3DGradient,
+        borderRadius: BorderRadius.circular(AppTheme.radiusXL),
+        border: Border.all(color: AppTheme.glassBorder),
+        boxShadow: AppTheme.shadowLarge,
+      ),
+      child: Column(
+        children: [
+          Container(
+            width: 80,
+            height: 80,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [AppTheme.primary, AppTheme.primaryLight],
+              ),
+              shape: BoxShape.circle,
+              boxShadow: AppTheme.shadowMedium,
+            ),
+            child: Icon(
+              question['icon'],
+              color: Colors.white,
+              size: 40,
+            ),
+          ),
+          const SizedBox(height: AppTheme.spaceMD),
+          Text(
+            question['question'],
+            style: AppTheme.headlineSmall.copyWith(
+              color: AppTheme.textPrimary,
+              fontWeight: FontWeight.w600,
+              height: 1.4,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAnswerOptions(List<String> options) {
+    return Column(
+      children: options.map((option) => Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: AppTheme.spaceSM),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppTheme.radiusMD),
+            onTap: () => _submitAnswer(option),
+            child: Container(
+              padding: const EdgeInsets.all(AppTheme.spaceMD),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(AppTheme.radiusMD),
+                border: Border.all(color: AppTheme.glassBorder),
+                boxShadow: AppTheme.shadowSmall,
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 24,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: AppTheme.primary.withValues(alpha: 0.1),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppTheme.primary.withValues(alpha: 0.3)),
+                    ),
+                    child: const Icon(
+                      Icons.radio_button_unchecked,
+                      color: AppTheme.primary,
+                      size: 16,
+                    ),
+                  ),
+                  const SizedBox(width: AppTheme.spaceMD),
+                  Expanded(
+                    child: Text(
+                      option,
+                      style: AppTheme.titleMedium.copyWith(
+                        color: AppTheme.textPrimary,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    color: AppTheme.textSecondary,
+                    size: 16,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      )).toList(),
+    );
+  }
+
+  Widget _buildResultsScreen() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(AppTheme.spaceMD),
+      child: Column(
+        children: [
+          // Match Factor Circle
+          Container(
+            width: 200,
+            height: 200,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [_getMatchColor(), _getMatchColor().withValues(alpha: 0.8)],
+              ),
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: _getMatchColor().withValues(alpha: 0.3),
+                  offset: const Offset(0, 8),
+                  blurRadius: 24,
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  '${matchFactor.toInt()}%',
+                  style: AppTheme.displayLarge.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 48,
+                  ),
+                ),
+                Text(
+                  'Match Factor',
+                  style: AppTheme.titleMedium.copyWith(
+                    color: Colors.white.withValues(alpha: 0.9),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          
+          const SizedBox(height: AppTheme.spaceLG),
+          
+          // Similarity Evaluation
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(AppTheme.spaceLG),
+            decoration: BoxDecoration(
+              gradient: AppTheme.card3DGradient,
+              borderRadius: BorderRadius.circular(AppTheme.radiusXL),
+              border: Border.all(color: AppTheme.glassBorder),
+              boxShadow: AppTheme.shadowLarge,
+            ),
+            child: Column(
+              children: [
+                Text(
+                  _getSimilarityEvaluation(),
+                  style: AppTheme.headlineMedium.copyWith(
+                    color: _getMatchColor(),
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppTheme.spaceSM),
+                Text(
+                  'You and ${widget.otherPlayerName} answered ${(matchFactor / 100 * questions.length).toInt()} out of ${questions.length} questions the same way.',
+                  style: AppTheme.bodyLarge.copyWith(
+                    color: AppTheme.textSecondary,
+                    height: 1.4,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+          
+          const SizedBox(height: AppTheme.spaceLG),
+          
+          // Question Breakdown
+          _buildQuestionBreakdown(),
+          
+          const SizedBox(height: AppTheme.spaceLG),
+          
+          // Action Buttons
+          _buildActionButtons(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuestionBreakdown() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppTheme.spaceMD),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppTheme.radiusMD),
+        border: Border.all(color: AppTheme.glassBorder),
+        boxShadow: AppTheme.shadowSmall,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Question Breakdown',
+            style: AppTheme.titleLarge.copyWith(
+              color: AppTheme.textPrimary,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: AppTheme.spaceMD),
+          ...questions.asMap().entries.map((entry) {
+            int index = entry.key;
+            Map<String, dynamic> question = entry.value;
+            bool isMatch = myAnswers[index] == otherAnswers[index];
+            
+            return Container(
+              margin: const EdgeInsets.only(bottom: AppTheme.spaceSM),
+              padding: const EdgeInsets.all(AppTheme.spaceSM),
+              decoration: BoxDecoration(
+                color: isMatch 
+                  ? const Color(0xFF10B981).withValues(alpha: 0.1)
+                  : const Color(0xFFEF4444).withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(AppTheme.radiusSM),
+                border: Border.all(
+                  color: isMatch 
+                    ? const Color(0xFF10B981).withValues(alpha: 0.3)
+                    : const Color(0xFFEF4444).withValues(alpha: 0.3),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    isMatch ? Icons.check_circle : Icons.cancel,
+                    color: isMatch ? const Color(0xFF10B981) : const Color(0xFFEF4444),
+                    size: 20,
+                  ),
+                  const SizedBox(width: AppTheme.spaceXS),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          question['question'],
+                          style: AppTheme.bodyMedium.copyWith(
+                            color: AppTheme.textPrimary,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'You: ${myAnswers[index]} • ${widget.otherPlayerName}: ${otherAnswers[index]}',
+                          style: AppTheme.bodySmall.copyWith(
+                            color: AppTheme.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }).toList(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionButtons() {
+    return Row(
+      children: [
+        Expanded(
+          child: Container(
+            height: 48,
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [AppTheme.primary, AppTheme.primaryLight],
+              ),
+              borderRadius: BorderRadius.circular(AppTheme.radiusMD),
+              boxShadow: AppTheme.shadowMedium,
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppTheme.radiusMD),
+                onTap: () {
+                  // Play again functionality
+                  setState(() {
+                    currentQuestionIndex = 0;
+                    myAnswers.clear();
+                    otherAnswers.clear();
+                    gameCompleted = false;
+                    matchFactor = 0.0;
+                  });
+                },
+                child: Center(
+                  child: Text(
+                    'Play Again',
+                    style: AppTheme.titleMedium.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: AppTheme.spaceMD),
+        Expanded(
+          child: Container(
+            height: 48,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(AppTheme.radiusMD),
+              border: Border.all(color: AppTheme.primary),
+              boxShadow: AppTheme.shadowSmall,
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppTheme.radiusMD),
+                onTap: () => Navigator.pop(context),
+                child: Center(
+                  child: Text(
+                    'Back to Menu',
+                    style: AppTheme.titleMedium.copyWith(
+                      color: AppTheme.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
